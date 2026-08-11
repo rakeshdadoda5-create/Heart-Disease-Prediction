@@ -1,0 +1,1023 @@
+/* =====================================
+   Heart Disease Prediction System
+   Professional CSS - Part 1
+====================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #0f172a, #1e3a8a, #2563eb);
+    background-size: 400% 400%;
+    animation: bgMove 12s ease infinite;
+    min-height: 100vh;
+    color: white;
+    overflow-x: hidden;
+
+    /* Add this line */
+    padding-top: 110px;
+
+}
+
+@keyframes bgMove {
+
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+
+}
+
+/* ======================
+      Loader
+====================== */
+
+#loader {
+
+    position: fixed;
+
+    inset: 0;
+
+    background: #081c3d;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    z-index: 9999;
+
+}
+
+.spinner {
+
+    width: 70px;
+
+    height: 70px;
+
+    border: 8px solid rgba(255, 255, 255, .25);
+
+    border-top: 8px solid #ff4d4d;
+
+    border-radius: 50%;
+    -webkit-backdrop-filter: blur(15px);
+    backdrop-filter: blur(15px);
+    /* Safari 9+, iOS 9+ */
+
+    animation: spin 1s linear infinite;
+
+}
+
+@keyframes spin {
+
+    100% {
+        transform: rotate(360deg);
+    }
+
+}
+
+/* ======================
+      Navbar
+====================== */
+
+.navbar {
+
+    margin: 20px auto;
+
+    border-radius: 20px;
+
+    background: rgba(255, 255, 255, .10);
+
+    -webkit-backdrop-filter: blur(15px);
+    backdrop-filter: blur(15px);
+
+    padding: 15px 25px;
+
+}
+
+.navbar-brand {
+
+    font-size: 28px;
+
+    font-weight: 700;
+
+}
+
+.nav-link {
+
+    color: white !important;
+
+    margin-left: 20px;
+
+    transition: .3s;
+
+}
+
+.nav-link:hover {
+
+    color: #ff4d4d !important;
+
+}
+
+/* ======================
+      Hero
+====================== */
+
+.heart-icon {
+
+    font-size: 90px;
+
+    color: #ff4d4d;
+
+    animation: heartbeat 1.4s infinite;
+
+}
+
+@keyframes heartbeat {
+
+    0% {
+        transform: scale(1);
+    }
+
+    25% {
+        transform: scale(1.15);
+    }
+
+    50% {
+        transform: scale(1);
+    }
+
+    75% {
+        transform: scale(1.15);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+
+}
+
+.display-4 {
+
+    font-weight: 700;
+
+}
+
+.lead {
+
+    font-size: 20px;
+
+    opacity: .9;
+
+}
+
+/* ======================
+      Main Card
+====================== */
+
+.main-card {
+
+    background: rgba(255, 255, 255, .12);
+
+    -webkit-backdrop-filter: blur(15px);
+
+    backdrop-filter: blur(15px);
+
+    border-radius: 30px;
+
+    padding: 40px;
+
+    box-shadow: 0 20px 45px rgba(0, 0, 0, .30);
+
+    margin-top: 30px;
+
+    border: 1px solid rgba(255, 255, 255, .18);
+
+}
+
+.title {
+
+    font-size: 34px;
+
+    font-weight: 700;
+
+    margin-bottom: 10px;
+
+}
+
+.subtitle {
+
+    color: #ddd;
+
+    margin-bottom: 30px;
+
+}
+
+/* ======================
+      Form
+====================== */
+
+label {
+
+    margin-bottom: 8px;
+
+    font-weight: 600;
+
+}
+
+.form-control,
+.form-select {
+
+    border: none;
+
+    border-radius: 15px;
+
+    padding: 14px;
+
+    background: rgba(255, 255, 255, .90);
+
+    transition: .3s;
+
+}
+
+.form-control:focus,
+.form-select:focus {
+
+    border: 2px solid #ff4d4d;
+
+    box-shadow: 0 0 15px rgba(255, 77, 77, .4);
+
+}
+
+.row {
+
+    margin-bottom: 10px;
+
+}
+
+/* =========================
+   STYLE PART 2
+========================= */
+
+
+/* Hero Section */
+.hero {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+
+.hero h1 {
+    font-size: 55px;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+
+.hero p {
+    font-size: 20px;
+    max-width: 650px;
+    margin: auto;
+    line-height: 1.7;
+}
+
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 14px 35px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+
+.btn:hover {
+    transform: translateY(-5px);
+}
+
+
+/* Cards Section */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    padding: 60px 20px;
+}
+
+
+.card {
+    padding: 30px;
+    border-radius: 20px;
+    transition: 0.3s;
+}
+
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+
+.card h3 {
+    margin-bottom: 15px;
+}
+
+
+.card p {
+    line-height: 1.6;
+}
+
+
+/* About Section */
+.about {
+    padding: 80px 20px;
+}
+
+
+.about h2 {
+    text-align: center;
+    font-size: 40px;
+    margin-bottom: 30px;
+}
+
+
+.about p {
+    max-width: 800px;
+    margin: auto;
+    text-align: center;
+    line-height: 1.8;
+}
+
+
+/* Contact Section */
+.contact {
+    padding: 80px 20px;
+}
+
+
+.contact form {
+    max-width: 600px;
+    margin: auto;
+}
+
+
+.contact input,
+.contact textarea {
+
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 15px;
+
+    border-radius: 10px;
+    border: none;
+    outline: none;
+
+    font-size: 16px;
+}
+
+
+.contact textarea {
+    height: 150px;
+}
+
+
+/* Footer */
+
+footer {
+
+    padding: 25px;
+    text-align: center;
+
+    font-size: 15px;
+
+}
+
+
+/* Mobile Responsive */
+
+@media(max-width:900px) {
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+
+    .hero p {
+        font-size: 17px;
+    }
+
+}
+
+/* =========================
+   STYLE PART 3
+   PREMIUM EFFECTS
+========================= */
+
+
+/* Smooth Scroll */
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+/* Navbar */
+
+.navbar {
+    width: 100%;
+    padding: 20px 50px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    z-index: 1000;
+}
+
+
+.logo {
+    font-size: 28px;
+    font-weight: 800;
+}
+
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+
+.nav-links a {
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+
+    transition: 0.3s;
+}
+
+
+.nav-links a:hover {
+    opacity: 0.7;
+}
+
+
+/* Glass Effect */
+
+.navbar,
+.card {
+
+    -webkit-backdrop-filter: blur(15px);
+    /* Safari 9+ */
+    backdrop-filter: blur(15px);
+
+}
+
+
+/* Animation */
+
+.fade-in {
+
+    animation: fadeIn 1s ease forwards;
+
+}
+
+
+@keyframes fadeIn {
+
+    from {
+
+        opacity: 0;
+        transform: translateY(40px);
+
+    }
+
+
+    to {
+
+        opacity: 1;
+        transform: translateY(0);
+
+    }
+
+}
+
+
+/* Floating Animation */
+
+.float {
+
+    animation: floating 4s ease-in-out infinite;
+
+}
+
+
+@keyframes floating {
+
+
+    0% {
+
+        transform: translateY(0px);
+
+    }
+
+
+    50% {
+
+        transform: translateY(-15px);
+
+    }
+
+
+    100% {
+
+        transform: translateY(0px);
+
+    }
+
+}
+
+
+
+/* Gradient Text */
+
+.gradient-text {
+
+    background: linear-gradient(90deg,
+            #00f5ff,
+            #7b2cff);
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    /* standard property for compatibility */
+    color: transparent;
+
+}
+
+
+
+/* Image Styling */
+
+.hero img {
+
+    max-width: 500px;
+
+    border-radius: 25px;
+
+    transition: 0.5s;
+
+}
+
+
+.hero img:hover {
+
+    transform: scale(1.05);
+
+}
+
+
+
+/* Section Spacing */
+
+section {
+
+    scroll-margin-top: 90px;
+
+}
+
+
+
+/* Loading Effect */
+
+body {
+
+    animation: pageLoad 0.8s ease;
+
+}
+
+
+@keyframes pageLoad {
+
+    from {
+
+        opacity: 0;
+
+    }
+
+
+    to {
+
+        opacity: 1;
+
+    }
+
+}
+
+
+
+/* Mobile Navbar */
+
+@media(max-width:700px) {
+
+
+    .navbar {
+
+        padding: 20px;
+
+    }
+
+
+    .nav-links {
+
+        gap: 15px;
+
+    }
+
+
+    .nav-links a {
+
+        font-size: 14px;
+
+    }
+
+
+}
+
+/* =====================================
+   STYLE PART 4
+   FINAL FIX + MOBILE MENU + POLISH
+====================================== */
+
+
+/* Fix Navbar */
+
+.navbar {
+
+    margin: 20px auto;
+
+    width: calc(100% - 40px);
+
+    border-radius: 20px;
+
+    background: rgba(255, 255, 255, 0.10);
+
+    padding: 15px 25px;
+
+    position: fixed;
+
+    top: 0;
+
+    left: 20px;
+
+    z-index: 1000;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    -webkit-backdrop-filter: blur(15px);
+
+    backdrop-filter: blur(15px);
+
+}
+
+
+
+/* Logo */
+
+.logo,
+.navbar-brand {
+
+    font-size: 28px;
+
+    font-weight: 800;
+
+}
+
+
+
+/* Navigation */
+
+.nav-links {
+
+    display: flex;
+
+    gap: 30px;
+
+    list-style: none;
+
+}
+
+
+.nav-links a {
+
+    color: white;
+
+    text-decoration: none;
+
+    font-weight: 600;
+
+    transition: .3s;
+
+}
+
+
+.nav-links a:hover {
+
+    color: #ff4d4d;
+
+}
+
+
+
+/* Card Final Design */
+
+.card {
+
+    background: rgba(255, 255, 255, 0.12);
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+
+    -webkit-backdrop-filter: blur(15px);
+
+    backdrop-filter: blur(15px);
+
+    padding: 30px;
+
+    border-radius: 25px;
+
+    box-shadow: 0 15px 35px rgba(0, 0, 0, .25);
+
+}
+
+
+
+/* Fade Animation Fix */
+
+
+.fade-in {
+
+    opacity: 0;
+
+}
+
+
+.fade-in.show {
+
+    animation: fadeIn 1s ease forwards;
+
+}
+
+
+
+@keyframes fadeIn {
+
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(40px);
+
+    }
+
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+
+
+/* Prediction Button */
+
+.btn {
+
+    background: linear-gradient(135deg,
+            #ff4d4d,
+            #ff7b7b);
+
+    color: white;
+
+    border: none;
+
+    cursor: pointer;
+
+}
+
+
+.btn:hover {
+
+    transform: translateY(-5px) scale(1.03);
+
+    box-shadow: 0 10px 25px rgba(255, 77, 77, .4);
+
+}
+
+
+
+/* Result Box */
+
+.result-card {
+
+    margin-top: 30px;
+
+    padding: 35px;
+
+    border-radius: 25px;
+
+    background: rgba(255, 255, 255, .12);
+
+    -webkit-backdrop-filter: blur(15px);
+
+    backdrop-filter: blur(15px);
+
+    text-align: center;
+
+}
+
+
+.result-card h2 {
+
+    font-size: 40px;
+
+}
+
+
+
+/* Success Result */
+
+.safe {
+
+    color: #22c55e;
+
+}
+
+
+
+/* Danger Result */
+
+.danger {
+
+    color: #ff4d4d;
+
+}
+
+
+
+/* Mobile Menu Button */
+
+.menu-btn {
+
+    display: none;
+
+    font-size: 30px;
+
+    cursor: pointer;
+
+}
+
+
+
+/* Mobile Responsive */
+
+
+@media(max-width:700px) {
+
+
+    .navbar {
+
+        width: calc(100% - 20px);
+
+        left: 10px;
+
+    }
+
+
+
+    .menu-btn {
+
+        display: block;
+
+    }
+
+
+
+    .nav-links {
+
+
+        position: absolute;
+
+        top: 75px;
+
+        left: 0;
+
+        width: 100%;
+
+        background: rgba(0, 0, 0, .7);
+
+        -webkit-backdrop-filter: blur(15px);
+        backdrop-filter: blur(15px);
+
+        flex-direction: column;
+
+        align-items: center;
+
+        padding: 20px;
+
+        border-radius: 20px;
+
+
+        display: none;
+
+    }
+
+
+
+    .nav-links.active {
+
+        display: flex;
+
+    }
+
+
+
+    .hero h1 {
+
+        font-size: 35px;
+
+    }
+
+
+
+    .main-card {
+
+        padding: 25px;
+
+    }
+
+
+
+}
+
+/* =========================
+   FIX TITLE OVERLAP
+========================= */
+
+.container,
+.main-container {
+    padding-top: 30px;
+}
+
+.main-card {
+    margin-top: 30px;
+}
+
+.title {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.navbar {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    width: calc(100% - 40px);
+    z-index: 9999;
+}

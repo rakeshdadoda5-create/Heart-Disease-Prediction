@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+    <title>
+        Heart Disease Prediction System
+    </title>
+
+
+    <!-- Bootstrap -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+
+    <!-- Custom CSS -->
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+
+</head>
+
+
+<body>
+
+
+
+    <!-- Loader -->
+
+    <div id="loader">
+
+        <div class="spinner"></div>
+
+    </div>
+
+
+
+
+    <!-- Navbar -->
+
+
+    <nav class="navbar">
+
+
+        <div class="navbar-brand">
+
+            ❤️ Heart AI
+
+        </div>
+
+
+        <div class="menu-btn">
+
+            ☰
+
+        </div>
+
+
+        <ul class="nav-links">
+
+
+            <li>
+
+                <a href="/">
+                    Home
+                </a>
+
+            </li>
+
+
+            <li>
+
+                <a href="/dashboard">
+                    Dashboard
+                </a>
+
+            </li>
+
+
+        </ul>
+
+
+    </nav>
+
+
+
+
+
+    <!-- Hero Section -->
+
+
+    <section class="hero">
+
+
+        <div class="container">
+
+
+            <div class="row align-items-center">
+
+
+
+                <div class="col-lg-6 fade-in">
+
+
+                    <div class="heart-icon">
+
+                        ❤️
+
+                    </div>
+
+
+
+                    <h1 class="display-4">
+
+                        Smart Heart Disease
+                        <span class="gradient-text">
+                            Prediction
+                        </span>
+
+                    </h1>
+
+
+
+                    <p class="lead">
+
+                        AI powered system that predicts heart disease risk
+                        using advanced machine learning technology.
+
+                    </p>
+
+
+                </div>
+
+
+
+
+
+                <div class="col-lg-6 fade-in">
+
+
+                    <div class="main-card">
+
+
+                        <h2 class="title text-center">
+
+                            Enter Patient Details
+
+                        </h2>
+
+
+                        <p class="subtitle text-center">
+
+                            Fill information for prediction
+
+                        </p>
+
+
+
+                        <form id="predictionForm" action="/predict" method="POST">
+                            <!-- Form Fields -->
+
+                            <div class="row">
+
+
+                                <div class="col-md-6 mb-3">
+
+                                    <label>
+                                        Age
+                                    </label>
+
+                                    <input type="number" name="age" class="form-control" placeholder="Enter Age"
+                                        required>
+
+                                </div>
+
+
+
+
+                                <div class="col-md-6 mb-3">
+
+                                    <label for="sex">
+                                        Sex
+                                    </label>
+
+
+                                    <select id="sex" name="sex" class="form-select" required>
+
+
+                                        <option value="">
+                                            Select Gender
+                                        </option>
+
+
+                                        <option value="1">
+                                            Male
+                                        </option>
+
+
+                                        <option value="0">
+                                            Female
+                                        </option>
+
+
+                                    </select>
+
+
+                                </div>
+
+
+                            </div>
+
+
+
+
+
+
+                            <div class="row">
+
+
+                                <div class="col-md-6 mb-3">
+
+
+                                    <label for="cp">
+                                        Chest Pain Type
+                                    </label>
+
+
+                                    <select id="cp" name="cp" class="form-select" required aria-label="Chest Pain Type">
+
+
+                                        <option value="">
+                                            Select Type
+                                        </option>
+
+
+                                        <option value="0">
+                                            Typical Angina
+                                        </option>
+
+
+                                        <option value="1">
+                                            Atypical Angina
+                                        </option>
+
+
+                                        <option value="2">
+                                            Non Anginal Pain
+                                        </option>
+
+
+                                        <option value="3">
+                                            Asymptomatic
+                                        </option>
+
+
+                                    </select>
+
+
+                                </div>
+
+
+
+
+
+
+                                <div class="col-md-6 mb-3">
+
+
+                                    <label>
+                                        Resting Blood Pressure
+                                    </label>
+
+
+                                    <input type="number" name="trestbps" class="form-control"
+                                        placeholder="Blood Pressure" required>
+
+
+                                </div>
+
+
+
+                            </div>
+
+
+
+
+
+
+
+                            <div class="row">
+
+
+
+                                <div class="col-md-6 mb-3">
+
+
+                                    <label>
+                                        Cholesterol
+                                    </label>
+
+
+                                    <input type="number" name="chol" class="form-control"
+                                        placeholder="Cholesterol Level" required>
+
+
+                                </div>
+
+
+
+
+
+
+                                <div class="col-md-6 mb-3">
+
+
+                                    <label for="fbs">
+                                        Fasting Blood Sugar
+                                    </label>
+
+
+                                    <select id="fbs" name="fbs" class="form-select" required aria-required="true">
+
+
+                                        <option value="">
+                                            Select
+                                        </option>
+
+
+                                        <option value="1">
+                                            Greater than 120 mg/dl
+                                        </option>
+
+
+                                        <option value="0">
+                                            Normal
+                                        </option>
+
+
+                                    </select>
+
+
+                                </div>
+
+
+
+                            </div>
+
+
+
+
+
+
+                            <div class="row">
+
+
+
+                                <div class="col-md-6 mb-3">
+
+
+                                    <label>
+                                        Maximum Heart Rate
+                                    </label>
+
+
+                                    <input type="number" name="thalach" class="form-control"
+                                        placeholder="Maximum Heart Rate" required>
+
+
+                                </div>
+
+
+
+
+
+
+                                <div class="col-md-6 mb-3">
+
+
+                                    <label for="exang">
+                                        Exercise Induced Angina
+                                    </label>
+
+
+                                    <select id="exang" name="exang" class="form-select" required>
+
+
+                                        <option value="">
+                                            Select
+                                        </option>
+
+
+                                        <option value="1">
+                                            Yes
+                                        </option>
+
+
+                                        <option value="0">
+                                            No
+                                        </option>
+
+
+                                    </select>
+
+
+                                </div>
+
+
+
+                            </div>
+                            <!-- Remaining Fields -->
+
+
+                            <div class="row">
+
+
+                                <div class="col-md-6 mb-3">
+
+
+                                    <label>
+                                        Old Peak
+                                    </label>
+
+
+                                    <input type="number" step="0.1" name="oldpeak" class="form-control"
+                                        placeholder="ST Depression Value" required>
+
+
+                                </div>
+
+
+
+
+
+
+                                <div class="col-md-6 mb-3">
+
+
+                                    <label for="slope">
+                                        Slope
+                                    </label>
+
+
+                                    <select id="slope" name="slope" class="form-select" required>
+
+
+                                        <option value="">
+                                            Select Slope
+                                        </option>
+
+
+                                        <option value="0">
+                                            Downsloping
+                                        </option>
+
+
+                                        <option value="1">
+                                            Flat
+                                        </option>
+
+
+                                        <option value="2">
+                                            Upsloping
+                                        </option>
+
+
+                                    </select>
+
+
+                                </div>
+
+
+                            </div>
+
+
+
+
+
+
+
+                            <div class="row">
+
+
+                                <div class="col-md-6 mb-3">
+
+
+                                    <label for="ca">
+                                        Number of Major Vessels
+                                    </label>
+
+
+                                    <select id="ca" name="ca" class="form-select" required
+                                        title="Number of Major Vessels">
+
+
+                                        <option value="">
+                                            Select Value
+                                        </option>
+
+
+                                        <option value="0">
+                                            0
+                                        </option>
+
+
+                                        <option value="1">
+                                            1
+                                        </option>
+
+
+                                        <option value="2">
+                                            2
+                                        </option>
+
+
+                                        <option value="3">
+                                            3
+                                        </option>
+
+
+                                    </select>
+
+
+                                </div>
+
+
+
+
+
+
+                                <div class="col-md-6 mb-3">
+
+
+                                    <label for="thal">
+                                        Thal
+                                    </label>
+
+
+                                    <select id="thal" name="thal" class="form-select" required>
+
+
+                                        <option value="">
+                                            Select Thal
+                                        </option>
+
+
+                                        <option value="1">
+                                            Normal
+                                        </option>
+
+
+                                        <option value="2">
+                                            Fixed Defect
+                                        </option>
+
+
+                                        <option value="3">
+                                            Reversible Defect
+                                        </option>
+
+
+                                    </select>
+
+
+                                </div>
+
+
+                            </div>
+
+
+
+
+
+
+
+                            <!-- Predict Button -->
+
+
+                            <div class="text-center mt-4">
+
+
+                                <button type="submit" class="btn btn-lg">
+
+
+                                    ❤️ Predict Heart Risk
+
+
+                                </button>
+
+
+                            </div>
+
+
+
+
+
+                        </form>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+            </div>
+
+
+    </section>
+
+
+
+
+
+
+
+    <!-- Footer -->
+
+
+    <footer>
+
+
+        <p>
+
+            © 2026 Heart AI Prediction System |
+            Machine Learning Based Healthcare Solution
+
+        </p>
+
+
+    </footer>
+
+
+
+
+
+
+
+    <!-- JavaScript -->
+
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+
+
+</body>
+
+
+</html>
